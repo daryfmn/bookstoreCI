@@ -133,7 +133,8 @@ class CustomerController extends BaseController
 
         $data = [
             'title' => 'Profile',
-            'user' => $session->get()
+            'user' => $session->get(),
+            'navCategories' => $this->navCategories,
         ];
 
         return view('customer/profile', $data);

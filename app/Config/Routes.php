@@ -14,7 +14,7 @@ $routes->group('', ['filter' => 'customerAuth'],  function ($routes) {
 
 $routes->get('profile', 'CustomerController::profile');
 $routes->post('profile/update', 'CustomerController::updateProfil');
-$routes->put('profile/password', 'CustomerController::updatePassword');
+$routes->post('profile/password', 'CustomerController::updatePassword');
 $routes->delete('profile/delete', 'CustomerController::delete');
 $routes->get('logout', 'CustomerController::logout');
 
@@ -52,11 +52,13 @@ $routes->post('admin/register', 'AdminController::attemptRegister');
 // -----------------------------------------------------------------------
 $routes->group('admin', ['filter' => 'adminAuth'],  function ($routes) {
 
+    $routes->get('/',                    'BookController::admin_index');
+
     $routes->get('forgot-password', 'AdminController::forgotPassword');
     $routes->post('forgot-password', 'AdminController::resetPassword');
 
     // Books
-    $routes->get('/',                    'BookController::admin_index');
+    $routes->get('books',                    'BookController::admin_index');
     $routes->post('books/store',             'BookController::store');
     $routes->post('books/update/(:num)',     'BookController::update/$1');
     $routes->get('books/delete/(:num)',      'BookController::delete/$1');
