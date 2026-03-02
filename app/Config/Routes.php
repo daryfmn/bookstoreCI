@@ -52,8 +52,10 @@ $routes->post('admin/register', 'AdminController::attemptRegister');
 // -----------------------------------------------------------------------
 $routes->group('admin', ['filter' => 'adminAuth'],  function ($routes) {
 
+    // Index Admin 
     $routes->get('/',                    'BookController::admin_index');
 
+    // Forgot Password
     $routes->get('forgot-password', 'AdminController::forgotPassword');
     $routes->post('forgot-password', 'AdminController::resetPassword');
 

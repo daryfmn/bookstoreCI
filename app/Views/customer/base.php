@@ -83,7 +83,7 @@
     <!-- Footer -->
     <footer class="bg-light border-top py-3 mt-auto">
         <div class="container-fluid">
-            <p class="text-center mb-0 text-muted">MyApp © 2024</p>
+            <p class="text-center mb-0 text-muted">MyApp © 2026</p>
         </div>
     </footer>
 
